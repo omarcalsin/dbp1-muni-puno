@@ -15,18 +15,22 @@
   --color-ok: #1e6b3a;
   --color-error: #b3261e;
   --bs-body-color: var(--color-texto);
-  --bs-body-bg: var(--color-fondo);
   --bs-link-color-rgb: 31, 95, 174;
 }
+/* Fondo gris solo en la página; tarjetas, formulario y modal siguen en blanco */
+body { background-color: var(--color-fondo); }
 
-/* Barra de navegación y pie con el color institucional */
-.navbar-proyecto {
+/* Barra de navegación y pie con el color institucional.
+   .navbar[data-bs-theme=dark] deja los enlaces al 55 % de blanco (4,68:1, muy justo);
+   con .navbar.navbar-proyecto ganamos en especificidad y quedan en blanco (11,62:1) */
+.navbar.navbar-proyecto {
   background-color: var(--color-principal);
   --bs-navbar-color: #ffffff;
   --bs-navbar-hover-color: #ffffff;
   --bs-navbar-active-color: #ffffff;
 }
-.marca { font-weight: 700; white-space: normal; }
+.marca { font-weight: 700; white-space: normal; font-size: 1.1rem; max-width: calc(100% - 4.5rem); }
+@media (min-width: 768px) { .marca { font-size: 1.25rem; max-width: none; } }
 .marca small { display: block; font-weight: 400; font-size: 1rem; }
 .navbar-proyecto .nav-link.active { font-weight: 700; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 3px; }
 .pie { background-color: var(--color-principal); color: #ffffff; }
@@ -65,6 +69,8 @@ a:focus-visible, .btn:focus-visible, .btn-close:focus-visible, .navbar-toggler:f
   outline-offset: 2px;
 }
 .navbar-proyecto a:focus-visible, .navbar-proyecto .navbar-toggler:focus-visible { outline-color: #ffffff; }
+/* Bootstrap quita el contorno de .nav-link:focus-visible (outline: 0): se devuelve */
+.navbar-proyecto .nav-link:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; box-shadow: none; }
 .form-control { border: 2px solid #6b7280; }
 
 /* Tarjetas y estado de atención (el texto dice lo mismo que el color) */
