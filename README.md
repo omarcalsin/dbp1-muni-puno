@@ -11,7 +11,7 @@ Prototipo con datos de prueba ficticios (el portal real de referencia es `portal
 ## Herramientas, fuentes y declaración de IA
 - **Entorno:** Visual Studio Code, Git y GitHub.
 - **Pruebas y validación:** Firefox (motor Gecko), Brave (motor Chromium), servicio de validación del W3C (HTML y CSS) y script revisor en Python del texto de estudio (semana 8).
-- **Datos e imágenes:** costos, plazos y expedientes ficticios de prueba; textos de referencia tomados del portal público `portal.munipuno.gob.pe`. No se usaron plantillas externas ni bibliotecas de terceros en la Unidad I.
+- **Datos e imágenes:** costos, plazos y expedientes ficticios de prueba; textos de referencia tomados del portal público `portal.munipuno.gob.pe`. No se usaron plantillas externas ni bibliotecas de terceros en la Unidad I. Desde la G-09 (rama `bootstrap`) se usa **Bootstrap 5.3.8** (licencia MIT) en copia local: `css/bootstrap.min.css` y `js/bootstrap.bundle.min.js`.
 - **Herramientas de IA usadas:** Claude y Gemini en Antigravity / Claude Code (apoyo en la estructura del repositorio y el formulario en la G-05, los scripts y la revisión de código en la G-06, y la carga del JSON y pruebas de integración en las G-07 y G-08). Codex apoyó la revisión de las plantillas G-07/G-08, la preparación de la exposición y las pruebas del catálogo, la consulta y la edición de trámites.
 
 ## Estructura del repositorio
@@ -28,6 +28,14 @@ Prototipo con datos de prueba ficticios (el portal real de referencia es `portal
 | 6 (G-06) | Programación con JavaScript y el DOM | `ejercicios.html`, `js/ejercicios-consola.js`, `js/plazo.js`, `js/detalle.js`, `js/inicio.js`, `js/tramites.js` |
 | 7 (G-07) | Interfaz interactiva: Grid, Flexbox, transiciones, eventos y JSON | `tramites.html`, `css/maqueta.css`, `css/estilos.css`, `js/tramites.js`, `data/tramites.json` |
 | 8 (G-08) | Integración del proyecto web de la Unidad I (HU-01, HU-02, HU-03 y HU-05) | Todo el sitio validado sin errores en el W3C (HTML y CSS) |
+
+## Prácticas de la Unidad II (EVI1-U2, lista de cotejos LC2)
+| Semana | Práctica | Rama | Archivos principales |
+|---|---|---|---|
+| 9 (G-09) | Maquetación de la página principal con Bootstrap 5 | `bootstrap` | `index.html`, `css/proyecto.css` (hoja propia, va después de Bootstrap), `css/bootstrap.min.css`, `js/bootstrap.bundle.min.js` |
+
+En la G-09 solo se rehízo la página principal (`index.html`). Las demás páginas siguen con el CSS propio de la Unidad I.
+Rejilla: portada `col-12`; tarjetas `col-12 col-md-6 col-lg-4` (la tercera `col-12 col-lg-4`). Componentes: `navbar navbar-expand-md`, `card`, formulario con `form-control` y `form-label`, y `modal` «Qué llevar».
 
 ### Revisión del código (G-06, pasos 5 y 6)
 No hubo otro equipo disponible: la revisión con la lista P-04 se hizo con IA y está declarada en la Plantilla B. Correcciones aplicadas:
