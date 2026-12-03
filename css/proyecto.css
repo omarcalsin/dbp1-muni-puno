@@ -1,0 +1,74 @@
+/* G-09 · Hoja propia del proyecto (se enlaza DESPUÉS de bootstrap.min.css).
+   Solo define los colores del proyecto; lo demás sale de las utilidades de Bootstrap.
+   Contraste medido (WCAG AA, texto normal >= 4,5:1):
+   --color-principal #1f3864  blanco encima 11.62:1
+   --color-accion    #1f5fae  blanco encima 6.35:1 · sobre blanco 6.35:1
+   --color-texto     #1f2933  sobre blanco 14.76:1 · sobre --color-fondo 13.53:1
+   --color-ok        #1e6b3a  sobre blanco 6.52:1
+   --color-error     #b3261e  sobre blanco 6.54:1 */
+:root {
+  --color-principal: #1f3864;
+  --color-accion: #1f5fae;
+  --color-accion-oscuro: #184c8b;
+  --color-texto: #1f2933;
+  --color-fondo: #f4f5f7;
+  --color-ok: #1e6b3a;
+  --color-error: #b3261e;
+  --bs-body-color: var(--color-texto);
+  --bs-body-bg: var(--color-fondo);
+  --bs-link-color-rgb: 31, 95, 174;
+}
+
+/* Barra de navegación y pie con el color institucional */
+.navbar-proyecto {
+  background-color: var(--color-principal);
+  --bs-navbar-color: #ffffff;
+  --bs-navbar-hover-color: #ffffff;
+  --bs-navbar-active-color: #ffffff;
+}
+.marca { font-weight: 700; white-space: normal; }
+.marca small { display: block; font-weight: 400; font-size: 1rem; }
+.navbar-proyecto .nav-link.active { font-weight: 700; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 3px; }
+.pie { background-color: var(--color-principal); color: #ffffff; }
+
+/* Botones del proyecto (como .btn-sumaq en el texto de estudio) */
+.btn-proyecto {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--color-accion);
+  --bs-btn-border-color: var(--color-accion);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--color-accion-oscuro);
+  --bs-btn-hover-border-color: var(--color-accion-oscuro);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--color-accion-oscuro);
+  --bs-btn-active-border-color: var(--color-accion-oscuro);
+  --bs-btn-focus-shadow-rgb: 31, 95, 174;
+  font-weight: 600;
+}
+.btn-outline-proyecto {
+  --bs-btn-color: var(--color-accion);
+  --bs-btn-border-color: var(--color-accion);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--color-accion);
+  --bs-btn-hover-border-color: var(--color-accion);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--color-accion-oscuro);
+  --bs-btn-active-border-color: var(--color-accion-oscuro);
+  --bs-btn-focus-shadow-rgb: 31, 95, 174;
+  border-width: 2px;
+  font-weight: 600;
+}
+
+/* Foco siempre visible (también sobre el fondo oscuro de la barra) */
+a:focus-visible, .btn:focus-visible, .btn-close:focus-visible, .navbar-toggler:focus-visible, .form-control:focus-visible {
+  outline: 3px solid var(--color-accion);
+  outline-offset: 2px;
+}
+.navbar-proyecto a:focus-visible, .navbar-proyecto .navbar-toggler:focus-visible { outline-color: #ffffff; }
+.form-control { border: 2px solid #6b7280; }
+
+/* Tarjetas y estado de atención (el texto dice lo mismo que el color) */
+.icono { font-size: 1.75rem; line-height: 1; }
+.estado-atencion { font-weight: 600; }
+.estado-atencion.abierto { color: var(--color-ok); }
+.estado-atencion.cerrado { color: var(--color-error); }
