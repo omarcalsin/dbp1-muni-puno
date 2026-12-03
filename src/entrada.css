@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../index.html";
+@source "../practica.html";
 
 @theme {
   --color-institucional: #1f3864;
@@ -7,6 +8,7 @@
   --color-tinta: #1f2933;
   --color-abierto: #1e6b3a;
   --color-cerrado: #b3261e;
+  --color-canihua: #8c3b4f;
 }
 
 @source "../js/interfaz.js";

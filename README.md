@@ -34,3 +34,17 @@ No hubo otro equipo disponible: la revisión con la lista P-04 se hizo con IA y 
 1. `js/expediente.js`: mensajes con `textContent` en vez de `innerHTML` (evita XSS por `?n=`).
 2. `admin.html`: opciones y mensajes con `createElement` y `textContent`.
 3. `js/detalle.js`: aviso de «Trámite no encontrado» y nombres descriptivos.
+
+## Semana 11 · Portada con Tailwind CSS
+
+En la rama `tailwind`, abrir `index.html` desde un servidor local
+(`python3 -m http.server 8000`). La hoja compilada se incluye en el repositorio.
+El ejercicio «Grano andino» está en `practica.html`.
+
+Para modificar el diseño, usar Node.js 22 y ejecutar `npm ci`. El comando
+`npm run watch` regenera la hoja al guardar. Para la entrega, ejecutar
+`npm run build`: compila `src/entrada.css` en `css/estilos.css` con minificación.
+Las demás páginas conservan la hoja de la Unidad I en `css/unidad-i.css`.
+
+Las versiones de las semanas 9 y 10 están en las ramas `bootstrap` y `bulma`.
+El cuadro y la recomendación están en `comparacion.md` de la rama `bulma`.
