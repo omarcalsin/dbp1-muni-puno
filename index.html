@@ -1,64 +1,138 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
   <link rel="icon" type="image/png" href="img/icono.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inicio · Municipalidad Provincial de Puno</title>
-  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/bulma.min.css">
+  <link rel="stylesheet" href="css/proyecto.css">
 </head>
-<body>
-  <header class="cabecera">
-    <div class="contenedor">
-      <a class="marca" href="index.html">Municipalidad Provincial de Puno<small>Trámites y servicios en línea</small></a>
-      <nav aria-label="Menú principal">
-      <ul class="menu">
-        <li><a href="index.html" aria-current="page">Inicio</a></li>
-        <li><a href="tramites.html">Trámites</a></li>
-        <li><a href="expediente.html">Estado de expediente</a></li>
-        <li><a href="login.html">Acceso del personal</a></li>
-      </ul>
-      </nav>
-    </div>
+<body class="is-flex is-flex-direction-column">
+
+  <header>
+    <nav class="navbar" aria-label="Menú principal">
+      <div class="container">
+        <div class="navbar-brand">
+          <a class="navbar-item marca" href="index.html">Municipalidad Provincial de Puno<small>Trámites y servicios en línea</small></a>
+          <button class="navbar-burger" type="button" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Mostrar u ocultar el menú">
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="navbar-menu" id="menuPrincipal">
+          <div class="navbar-end">
+            <a class="navbar-item" href="index.html" aria-current="page">Inicio</a>
+            <a class="navbar-item" href="tramites.html">Trámites</a>
+            <a class="navbar-item" href="expediente.html">Estado de expediente</a>
+            <a class="navbar-item" href="login.html">Acceso del personal</a>
+          </div>
+        </div>
+      </div>
+    </nav>
   </header>
-  <main class="contenedor">
-    <section class="portada">
-      <h1>¿Qué trámite necesita hacer?</h1>
-      <p>Consulte requisitos, costos y plazos, o vea en qué estado está su expediente, sin ir a la municipalidad.</p>
-      <form class="buscador" action="tramites.html" role="search">
-        <label for="q">Buscar trámite por palabra clave</label>
-        <input id="q" name="q" type="search" placeholder="Ejemplo: licencia, partida, matrimonio">
-        <button class="boton" type="submit">Buscar</button>
-      </form>
+
+  <main class="container contenido my-4 px-4">
+
+    <div class="columns mb-4">
+      <section class="column">
+        <div class="box">
+          <h1 class="title is-3 mb-2">¿Qué trámite necesita hacer?</h1>
+          <p class="mb-3">Consulte requisitos, costos y plazos, o vea en qué estado está su expediente, sin ir a la municipalidad.</p>
+          <form action="tramites.html" role="search">
+            <div class="columns is-align-items-flex-end">
+              <div class="column is-8-tablet is-9-desktop">
+                <label for="q" class="label">Buscar trámite por palabra clave</label>
+                <input id="q" name="q" type="search" class="input" placeholder="Ejemplo: licencia, partida">
+              </div>
+              <div class="column is-4-tablet is-3-desktop">
+                <button class="button is-primary is-fullwidth" type="submit">Buscar</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+
+    <section aria-labelledby="titulo-accesos">
+      <h2 id="titulo-accesos" class="is-sr-only">Accesos directos</h2>
+      <div class="columns is-multiline">
+        <div class="column is-half-tablet is-one-third-desktop">
+          <article class="card">
+            <div class="card-content is-flex is-flex-direction-column">
+              <span class="icono mb-2" aria-hidden="true">📄</span>
+              <h3 class="title is-5 mb-2">Trámites y requisitos</h3>
+              <p class="mb-3">Lista de trámites con lo que debe presentar, cuánto cuesta y cuánto demora.</p>
+              <a class="button is-primary mt-auto is-align-self-flex-start" href="tramites.html">Ver trámites</a>
+            </div>
+          </article>
+        </div>
+        <div class="column is-half-tablet is-one-third-desktop">
+          <article class="card">
+            <div class="card-content is-flex is-flex-direction-column">
+              <span class="icono mb-2" aria-hidden="true">🔎</span>
+              <h3 class="title is-5 mb-2">Estado de mi expediente</h3>
+              <p class="mb-3">Ingrese el número de su expediente y vea en qué etapa está.</p>
+              <a class="button is-primary mt-auto is-align-self-flex-start" href="expediente.html">Consultar estado</a>
+            </div>
+          </article>
+        </div>
+        <div class="column is-full-tablet is-one-third-desktop">
+          <article class="card">
+            <div class="card-content is-flex is-flex-direction-column">
+              <span class="icono mb-2" aria-hidden="true">🏛️</span>
+              <h3 class="title is-5 mb-2">Atención presencial</h3>
+              <p class="mb-3 mb-2">Lunes a viernes, de 8:00 a 16:00 h, en la Plaza de Armas.</p>
+              <p class="estado-atencion" id="estado-atencion">Hoy, <time id="hoy" datetime="2026-10-23">hoy</time>: <span id="texto-estado">consulte el horario</span>.</p>
+
+              <button type="button" class="button is-link is-light mt-auto is-align-self-flex-start" id="abrir-atencion" aria-haspopup="dialog" aria-controls="modalAtencion">Qué llevar</button>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
-    <section class="accesos" aria-label="Accesos directos">
-      <article class="tarjeta">
-        <span class="icono" aria-hidden="true">📄</span>
-        <h2>Trámites y requisitos</h2>
-        <p>Lista de trámites con lo que debe presentar, cuánto cuesta y cuánto demora.</p>
-        <a class="boton" href="tramites.html">Ver trámites</a>
-      </article>
-      <article class="tarjeta">
-        <span class="icono" aria-hidden="true">🔎</span>
-        <h2>Estado de mi expediente</h2>
-        <p>Ingrese el número de su expediente y vea en qué etapa está.</p>
-        <a class="boton" href="expediente.html">Consultar estado</a>
-      </article>
-      <article class="tarjeta">
-        <span class="icono" aria-hidden="true">🏛️</span>
-        <h2>Atención presencial</h2>
-        <p>Lunes a viernes, de 8:00 a 16:00 h, en la Plaza de Armas.</p>
-        <p class="estado-atencion" id="estado-atencion">Hoy, <time id="hoy" datetime="2026-10-09">hoy</time>: <span id="texto-estado">consulte el horario</span>.</p>
-        <a class="boton secundario" href="tramites.html">Qué llevar</a>
-      </article>
+    <section class="columns is-multiline mt-4" aria-labelledby="nosotros">
+      <div class="column is-full-tablet is-half-desktop">
+        <h2 id="nosotros" class="title is-4">Nosotros</h2>
+        <p>Este portal reúne los trámites municipales y la consulta de expedientes de Puno.</p>
+      </div>
+      <div class="column is-full-tablet is-half-desktop">
+        <h3 class="title is-5">Contacto</h3>
+        <address>Jr. Deustua N° 458, Plaza de Armas<br>Central: (051) 601000</address>
+        <img class="is-hidden-touch" src="img/icono.png" width="48" height="48" alt="">
+      </div>
     </section>
   </main>
-  <footer class="pie">
-    <div class="contenedor">
+
+
+  <dialog id="modalAtencion" aria-labelledby="modalAtencionTitulo">
+    <div class="modal-card">
+      <header class="modal-card-head">
+        <h2 class="title is-5 mb-0" id="modalAtencionTitulo">Antes de ir a la municipalidad</h2>
+        <button type="button" class="delete ml-auto" aria-label="Cerrar" data-cerrar autofocus></button>
+      </header>
+      <div class="modal-card-body content mb-0">
+        <ul>
+          <li>Su DNI original.</li>
+          <li>Los requisitos del trámite (véalos en <a href="tramites.html">Trámites</a>).</li>
+          <li>Si ya inició el trámite, el número de su expediente.</li>
+        </ul>
+        <p><strong>Dónde:</strong> Jr. Deustua N° 458, Plaza de Armas. <strong>Horario:</strong> lunes a viernes, de 8:00 a 16:00 h.</p>
+      </div>
+      <footer class="modal-card-foot buttons">
+        <a class="button is-link is-light" href="expediente.html">Consultar mi expediente</a>
+        <button type="button" class="button is-primary" data-cerrar>Entendido</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <footer class="pie mt-auto">
+    <div class="container py-3 px-4">
       Jr. Deustua N° 458, Plaza de Armas · Central (051) 601000 ·
-      <span class="aviso-prueba">Prototipo con datos de prueba ficticios (SIS302, 2026-II).</span>
+      <span class="is-italic">Prototipo con datos de prueba ficticios (SIS302, 2026-II).</span>
     </div>
   </footer>
+  <script src="js/interfaz.js"></script>
   <script src="js/datos.js"></script>
   <script src="js/inicio.js"></script>
 </body>
