@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inicio · Municipalidad Provincial de Puno</title>
   <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/proyecto.css"> <!-- hoja propia, después de Bootstrap -->
+  <link rel="stylesheet" href="css/proyecto.css">
+  <link rel="stylesheet" href="css/adaptable.css">
 </head>
 <body class="d-flex flex-column min-vh-100">
   <!-- Barra de navegación: se pliega debajo de 768 px (navbar-expand-md) -->
@@ -51,54 +52,54 @@
       </section>
     </div>
 
-    <!-- Accesos directos (tarjetas): 12 / 6 / 4; la tercera, 12 / 12 / 4 -->
+    <!-- Rejilla de accesos: una, dos o tres columnas. -->
     <section aria-labelledby="titulo-accesos">
       <h2 id="titulo-accesos" class="visually-hidden">Accesos directos</h2>
-      <div class="row g-3">
-        <div class="col-12 col-md-6 col-lg-4">
-          <article class="card h-100">
-            <div class="card-body d-flex flex-column">
-              <span class="icono mb-2" aria-hidden="true">📄</span>
-              <h3 class="card-title h5">Trámites y requisitos</h3>
-              <p class="card-text">Lista de trámites con lo que debe presentar, cuánto cuesta y cuánto demora.</p>
-              <a class="btn btn-proyecto mt-auto align-self-start" href="tramites.html">Ver trámites</a>
-            </div>
-          </article>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <article class="card h-100">
-            <div class="card-body d-flex flex-column">
-              <span class="icono mb-2" aria-hidden="true">🔎</span>
-              <h3 class="card-title h5">Estado de mi expediente</h3>
-              <p class="card-text">Ingrese el número de su expediente y vea en qué etapa está.</p>
-              <a class="btn btn-proyecto mt-auto align-self-start" href="expediente.html">Consultar estado</a>
-            </div>
-          </article>
-        </div>
-        <div class="col-12 col-lg-4">
-          <article class="card h-100">
-            <div class="card-body d-flex flex-column">
-              <span class="icono mb-2" aria-hidden="true">🏛️</span>
-              <h3 class="card-title h5">Atención presencial</h3>
-              <p class="card-text mb-2">Lunes a viernes, de 8:00 a 16:00 h, en la Plaza de Armas.</p>
-              <p class="estado-atencion" id="estado-atencion">Hoy, <time id="hoy" datetime="2026-10-23">hoy</time>: <span id="texto-estado">consulte el horario</span>.</p>
-              <!-- Abre la ventana modal sin escribir JavaScript -->
-              <button type="button" class="btn btn-outline-proyecto mt-auto align-self-start" data-bs-toggle="modal" data-bs-target="#modalAtencion">Qué llevar</button>
-            </div>
-          </article>
-        </div>
+      <div class="accesos">
+        <article class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <span class="icono mb-2" aria-hidden="true">📄</span>
+            <h3 class="card-title h5">Trámites y requisitos</h3>
+            <p class="card-text">Lista de trámites con lo que debe presentar, cuánto cuesta y cuánto demora.</p>
+            <a class="btn btn-proyecto mt-auto align-self-start" href="tramites.html">Ver trámites</a>
+          </div>
+        </article>
+        <article class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <span class="icono mb-2" aria-hidden="true">🔎</span>
+            <h3 class="card-title h5">Estado de mi expediente</h3>
+            <p class="card-text">Ingrese el número de su expediente y vea en qué etapa está.</p>
+            <a class="btn btn-proyecto mt-auto align-self-start" href="expediente.html">Consultar estado</a>
+          </div>
+        </article>
+        <article class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <span class="icono mb-2" aria-hidden="true">🏛️</span>
+            <h3 class="card-title h5">Atención presencial</h3>
+            <p class="card-text mb-2">Lunes a viernes, de 8:00 a 16:00 h, en la Plaza de Armas.</p>
+            <p class="estado-atencion" id="estado-atencion">Hoy, <time id="hoy" datetime="2026-10-23">hoy</time>: <span id="texto-estado">consulte el horario</span>.</p>
+            <!-- Abre la ventana modal sin escribir JavaScript -->
+            <button type="button" class="btn btn-outline-proyecto mt-auto align-self-start" data-bs-toggle="modal" data-bs-target="#modalAtencion">Qué llevar</button>
+          </div>
+        </article>
       </div>
     </section>
-    <section class="row g-3 mt-4" aria-labelledby="nosotros">
-      <div class="col-12 col-lg-6">
+    <section class="nosotros mt-4" aria-labelledby="nosotros">
+      <div class="contacto">
         <h2 id="nosotros" class="h4">Nosotros</h2>
         <p>Este portal reúne los trámites municipales y la consulta de expedientes de Puno.</p>
       </div>
-      <div class="col-12 col-lg-6">
+      <div class="contacto">
         <h3 class="h5">Contacto</h3>
         <address>Jr. Deustua N° 458, Plaza de Armas<br>Central: (051) 601000</address>
         <img class="d-none d-lg-block" src="img/icono.png" width="48" height="48" alt="">
       </div>
+      <figure class="m-0">
+        <img src="img/plaza-800.jpg" srcset="img/plaza-400.jpg 400w, img/plaza-800.jpg 800w, img/plaza-1600.jpg 1600w"
+             sizes="(min-width: 64rem) 32rem, (min-width: 48rem) 43.5rem, (min-width: 36rem) 32.25rem, calc(100vw - 1.5rem)"
+             width="800" height="531" alt="Plaza de Armas de Puno" class="foto rounded">
+        <figcaption class="small">Plaza de Armas de Puno · <a href="https://commons.wikimedia.org/wiki/File:PLAZA_DE_ARMAS_DE_PUNO.jpg">aviachar</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
+      </figure>
     </section>
   </main>
 

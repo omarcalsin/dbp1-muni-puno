@@ -1,0 +1,38 @@
+/* Base para teléfono. Los accesos y los grupos del formulario siguen el orden del HTML. */
+img { max-width: 100%; height: auto; display: block; }
+h1, h1.h2 { font-size: clamp(1.6rem, 1.2rem + 2vw, 2.6rem); }
+main p { max-width: 65ch; }
+
+.accesos, .nosotros, .expediente .formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.foto { width: 100%; }
+.expediente .campo + .campo { margin-top: .875rem; }
+.expediente label { font-weight: 600; }
+.expediente .req { font-weight: 400; }
+.expediente legend { float: none; font-size: 1.25rem; font-weight: 700; }
+.expediente .ayuda, .expediente .err { margin: .25rem 0 0; }
+.expediente .err, .expediente .error a { color: var(--color-error); }
+.expediente [aria-invalid="true"] { border-color: var(--color-error); }
+.expediente .mensaje { padding: 1rem; margin-block: 1rem; border-inline-start: .3rem solid; }
+.expediente .error { background: #fdecea; color: var(--color-error); }
+.expediente .ok { background: #e6f4ea; color: var(--color-ok); }
+.expediente .mensaje strong { display: block; }
+
+@media (min-width: 48rem) {
+  .accesos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .accesos > :last-child { grid-column: 1 / -1; }
+  .expediente .formulario { max-width: 48rem; gap: 1.5rem; }
+  .expediente [type="submit"] { justify-self: start; }
+}
+
+@media (min-width: 64rem) {
+  .accesos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .accesos > :last-child { grid-column: auto; }
+  .nosotros { grid-template-columns: 1fr minmax(0, 32rem); }
+  .nosotros figure { grid-area: 1 / 2 / span 2; }
+  .expediente .formulario { grid-template-columns: 1fr 1fr; max-width: 65rem; }
+  .expediente [type="submit"] { grid-column: 1 / -1; }
+}

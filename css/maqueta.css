@@ -14,14 +14,14 @@
   min-height: 100vh;
 }
 .pagina > .cabecera  { grid-area: cabecera; }
-.pagina > .filtros   { grid-area: filtros; padding: 16px 16px 0; }
-.pagina > .principal { grid-area: principal; padding: 16px 16px 32px; min-width: 0; }
+.pagina > .filtros   { grid-area: filtros; padding: 1rem 1rem 0; }
+.pagina > .principal { grid-area: principal; padding: 1rem 1rem 2rem; min-width: 0; }
 .pagina > .pie       { grid-area: pie; }
 
 /* Computadora: filtros a la izquierda y trámites a la derecha.
    Las columnas de los costados (1fr) quedan vacías para centrar el contenido
    con el mismo ancho que la cabecera (1040 px). */
-@media (min-width: 760px) {
+@media (min-width: 47.5rem) {
   .pagina {
     grid-template-columns: 1fr 14rem minmax(0, 48rem) 1fr;
     grid-template-rows: auto 1fr auto;
@@ -29,33 +29,33 @@
       "cabecera cabecera cabecera  cabecera"
       ".        filtros  principal ."
       "pie      pie      pie       pie";
-    column-gap: 16px;
+    column-gap: 1rem;
   }
-  .pagina > .filtros   { padding: 20px 0 32px; align-self: start; }
-  .pagina > .principal { padding: 20px 0 32px; }
+  .pagina > .filtros   { padding: 1.25rem 0 2rem; align-self: start; }
+  .pagina > .principal { padding: 1.25rem 0 2rem; }
 }
 
 /* Filtros: caja con el formulario en columna (Flexbox) */
 .filtros .buscador {
   flex-direction: column;
   align-items: stretch;
-  gap: 4px;
-  margin: 0 0 12px;
+  gap: 0.25rem;
+  margin: 0 0 0.75rem;
   background: var(--blanco);
   border: 1px solid var(--borde);
-  border-radius: 8px;
-  padding: 14px;
+  border-radius: 0.5rem;
+  padding: 0.875rem;
 }
 .filtros .buscador input,
-.filtros .buscador select { flex: none; margin-bottom: 8px; }
+.filtros .buscador select { flex: none; margin-bottom: 0.5rem; }
 .filtros .buscador .boton { align-self: flex-start; }
 
 /* Tarjetas de trámites: la rejilla se adapta sola al ancho (Grid) */
 .tarjetas {
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 16px;
+  gap: 1rem;
   align-content: start;
 }
-.tarjetas .tarjeta h2 { font-size: 19px; }
+.tarjetas .tarjeta h2 { font-size: 1.1875rem; }
 .tarjetas .tarjeta .datos { margin: 0; }
-.tarjetas .requisitos { margin: 0; padding-left: 20px; }
+.tarjetas .requisitos { margin: 0; padding-left: 1.25rem; }
