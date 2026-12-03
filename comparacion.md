@@ -34,3 +34,7 @@ Red de Brave, caché inhabilitada, HTTP local sin compresión, a 1024 px. Transf
 | Compatibilidad | Brave y Firefox mostraron la misma rejilla; el buscador conservó la consulta. | Mismo resultado en Brave y Firefox. El menú sigue plegado a 992 px y se expande a 1024 px. | Empate en ambos navegadores. |
 
 Pruebas con ventanas de 375, 768, 769, 992, 1024 y 1200 px. Cada bloque de selectores cuenta como una regla, incluso dentro de una consulta de medios.
+
+## Recomendación
+
+Recomiendo Bootstrap para la portada de la Municipalidad Provincial de Puno. Quien entra desde el teléfono suele buscar un requisito o revisar su expediente. En la primera visita, la hoja de estilos y el script de Bootstrap suman 53,3 KiB con gzip. La hoja completa de Bulma llega a 63,3 KiB. Ahorrar esos diez KiB favorece a quien usa datos móviles. También me conviene que Bootstrap resuelva la interacción de «Qué llevar». Pude abrir la ventana con el teclado, recorrer sus controles y volver al botón con Escape. Con Bulma tuve que conectar el diálogo y mantener actualizado el estado del menú. A cambio, pierdo la claridad de clases como is-half-tablet, que explica directamente cuánto espacio ocupará una tarjeta. Como trabajo solo y debo mantener también el buscador y la consulta de expedientes, prefiero dedicar ese tiempo a los servicios del portal.
