@@ -42,3 +42,11 @@ No hubo otro equipo disponible: la revisión con la lista P-04 se hizo con IA y 
 1. `js/expediente.js`: mensajes con `textContent` en vez de `innerHTML` (evita XSS por `?n=`).
 2. `admin.html`: opciones y mensajes con `createElement` y `textContent`.
 3. `js/detalle.js`: aviso de «Trámite no encontrado» y nombres descriptivos.
+
+## Semana 12 · Diseño responsivo
+
+Inicio y Estado de expediente se adaptan desde el teléfono. En `css/adaptable.css` están la rejilla de tarjetas (48 y 64 rem), la distribución del formulario, la tipografía fluida y los tamaños táctiles. El buscador, el estado del expediente y los mensajes de validación conservan sus datos de prueba.
+
+La [instantánea de la G-09](https://github.com/omarcalsin/dbp1-muni-puno/tree/ace4ab6) conserva la portada que se comparó con Bulma en la G-10 y se evaluó en la G-11.
+
+La fotografía [PLAZA DE ARMAS DE PUNO](https://commons.wikimedia.org/wiki/File:PLAZA_DE_ARMAS_DE_PUNO.jpg) es de aviachar, con licencia [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Se redimensionó y comprimió en tres anchos (400, 800 y 1600 px). Codex apoyó la implementación y las pruebas de la G-12.
